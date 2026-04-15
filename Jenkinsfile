@@ -2,10 +2,11 @@ pipeline {
     agent any
 
     stages {
-
-        stage('Clone Code') {
+        stage('Checkout Code') {
             steps {
-                git 'https://github.com/your-repo.git'
+                git branch: 'main',
+                url: 'https://github.com/10Fahim/docker-project.git',
+                credentialsId: 'github-ssh'
             }
         }
 
@@ -18,9 +19,9 @@ pipeline {
         stage('Run Container') {
             steps {
                 sh '''
-                docker stop django || true
-                docker rm django || true
-                docker run -d -p 80:8000 --name django django-app
+                docker stop django-container || true
+                docker rm django-container || true
+                docker run -d -p 8000:8000 --name django-container django-app
                 '''
             }
         }
